@@ -42,16 +42,22 @@ in {
 
     programs.rofi = {
       enable = true;
-      theme = lib.mkDefault "gruvbox-dark-soft";
+      # Theme comes from stylix's rofi target (generates `custom.rasi`), so a
+      # named theme here would only ever be overridden.
 
-      extraConfig = {
+      # `settings` — `extraConfig` is a deprecated alias and its values land at a
+      # priority that ties with stylix's rofi target, which also sets
+      # `settings.font` (from `stylix.fonts.monospace`, default "DejaVu Sans
+      # Mono 10"). mkForce keeps this font instead of making the whole
+      # evaluation fail on a conflicting definition.
+      settings = {
         show-icons = true;
         display-drun = "application: ";
         drun-display-format = "{icon} {name}";
         icon-theme = "Papirus";
         terminal = "ghostty";
         # terminal = "kitty";
-        font = "JetBrains Mono Nerd Font 11";
+        font = lib.mkForce "JetBrainsMono Nerd Font 11";
       };
     };
 

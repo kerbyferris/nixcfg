@@ -4,6 +4,18 @@
   programs.nixvim.plugins.treesitter = {
     enable = true;
 
+    # Native (nvim-treesitter main branch) indentation options. These used to
+    # live in `settings.indent`, which is the legacy `nvim-treesitter.configs`
+    # API: on the main branch nixvim only forwards `settings` to
+    # `require('nvim-treesitter.configs').setup()` when the legacy package is
+    # present, so `settings.indent.disable` was silently inert here.
+    indent = {
+      enable = true;
+      disable = [
+        "ruby"
+      ];
+    };
+
     # TODO: Don't think I need this as nixGrammars is true which should atuo install these???
     settings = {
       ensureInstalled = [
@@ -26,13 +38,6 @@
 
         # Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
         additional_vim_regex_highlighting = true;
-      };
-
-      indent = {
-        enable = true;
-        disable = [
-          "ruby"
-        ];
       };
 
       # There are additional nvim-treesitter modules that you can use to interact

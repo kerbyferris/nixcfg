@@ -43,12 +43,22 @@
   libnotify,
   libpulseaudio,
   libxkbcommon,
+  libx11,
+  libxcb,
+  libxcomposite,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxrandr,
+  libxrender,
+  libxscrnsaver,
+  libxshmfence,
+  libxtst,
   nspr,
   nss,
   pango,
   systemd,
   wayland,
-  xorg,
   python3,
   esptool,
 }: let
@@ -116,17 +126,17 @@ in
       pango
       systemd # usb-detection links libudev
       wayland
-      xorg.libX11
-      xorg.libXScrnSaver
-      xorg.libXcomposite
-      xorg.libXdamage
-      xorg.libXext
-      xorg.libXfixes
-      xorg.libXrandr
-      xorg.libXrender
-      xorg.libXtst
-      xorg.libxcb
-      xorg.libxshmfence
+      libx11
+      libxscrnsaver
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxrandr
+      libxrender
+      libxtst
+      libxcb
+      libxshmfence
     ];
 
     dontUnpack = true;

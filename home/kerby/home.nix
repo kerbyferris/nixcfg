@@ -28,6 +28,13 @@ in {
 
   stylix.targets.qt.enable = false;
 
+  # nixpkgs dropped the `wayprompt` package, so home-manager removed its
+  # `programs.wayprompt` module (mkRemovedOptionModule → hard assertion).
+  # stylix's wayprompt target still unconditionally sets
+  # `programs.wayprompt.settings.colours`, which trips that assertion. Nothing
+  # here uses wayprompt, so keep the target off until stylix drops it upstream.
+  stylix.targets.wayprompt.enable = false;
+
   dconf.settings = {
     "org/gnome/desktop/peripherals/mouse" = {natural-scroll = true;};
     # "org/gnome/desktop/input-sources" = {xkb-options = ["ctrl:nocaps"];};

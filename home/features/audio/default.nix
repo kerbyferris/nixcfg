@@ -11,6 +11,10 @@ in {
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
       bitwig-studio6
+      # `pw-jack` wrapper + PipeWire's libjack: run any JACK app as
+      # `pw-jack <app>` instead of relying on the removed system-wide
+      # `services.pipewire.jack.enable` LD_LIBRARY_PATH export.
+      pipewire.jack
       # vcv-rack # broken in current nixpkgs: patch URL 404s
     ];
 

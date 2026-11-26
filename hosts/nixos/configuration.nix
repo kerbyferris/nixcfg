@@ -248,8 +248,11 @@ in {
       # '';
     };
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    jack.enable = true;
+    # `jack.enable` is deprecated (it exported ${pipewire.jack}/lib on the
+    # *session-wide* LD_LIBRARY_PATH, i.e. global impurity). PipeWire's JACK
+    # client library is instead scoped to the one app that needs it — Bitwig
+    # gets it from pkgs/bitwig-fhs.nix — and `pipewire.jack` is in the user
+    # profile so other JACK apps can be started with `pw-jack <app>`.
 
     wireplumber.extraConfig."99-bitwig-priority" = {
       "monitor.alsa.rules" = [

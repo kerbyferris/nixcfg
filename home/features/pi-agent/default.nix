@@ -122,6 +122,7 @@ in {
   home.file.".omp/agent/skills/pre-commit-hook.skill.md".source = ./pre-commit-hook.skill.md;
   home.file.".omp/agent/skills/usage-optimizer.skill.md".source = ./usage-optimizer.skill.md;
   home.file.".omp/agent/skills/huly-triage.skill.md".source = ./huly-triage.skill.md;
+  home.file.".omp/agent/skills/amex-reconciliation.skill.md".source = ./amex-reconciliation.skill.md;
   home.file.".omp/agent/keybindings.json".text = builtins.toJSON {
     "app.exit" = [];
   };

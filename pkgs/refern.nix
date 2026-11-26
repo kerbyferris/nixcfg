@@ -21,7 +21,7 @@
   libayatana-appindicator,
   desktop-file-utils,
   wayland,
-  xorg,
+  libxcb,
   gst_all_1,
 }: let
   version = "1.10.0";
@@ -60,7 +60,7 @@
       # its setup hook with "No such file or directory".
       desktop-file-utils
       wayland
-      xorg.libxcb
+      libxcb
       # Video playback: refern previews media through WebKitGTK's <video> element,
       # which decodes via GStreamer. Without codec plugins, MP4 (H.264/HEVC)
       # renders black. base/good = demuxers+parsers, bad = h265parse etc,
