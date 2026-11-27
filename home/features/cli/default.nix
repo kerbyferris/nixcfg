@@ -200,6 +200,11 @@
       #   refern-rescan → do it end-to-end without the app's UI (restarts refern)
       refern-wake = "$HOME/dev/media-mgmt/bin/refern-wake.sh";
       refern-rescan = "$HOME/dev/media-mgmt/bin/refern-rescan.sh";
+      # Bare flake refs are always evaluated purely, so nixpkgs' config.nix (and
+      # NIXPKGS_ALLOW_UNFREE on its own) cannot lift the unfree check — `--impure`
+      # is required as well. Use this for ad-hoc unfree packages:
+      #   nix-unfree shell nixpkgs#docling
+      nix-unfree = "NIXPKGS_ALLOW_UNFREE=1 nix --impure";
     };
   };
 
