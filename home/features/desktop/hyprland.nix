@@ -420,6 +420,13 @@ in {
             };
             no_focus = true;
           }
+          # Nautilus preview (Space) — Sushi opens its window modal + transient,
+          # and Hyprland floats transient/modal windows. Force it back to tiled
+          # so previews fill the workspace instead of a floating box.
+          {
+            match = {class = "org.gnome.NautilusPreviewer";};
+            tile = true;
+          }
           # Eagle (Wine) — force tiling
           {
             match = {class = "(eagle.exe)";};
