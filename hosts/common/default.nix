@@ -2,6 +2,7 @@
 {
   pkgs,
   lib,
+  config,
   inputs,
   outputs,
   ...
@@ -78,6 +79,18 @@
 
   stylix = {
     enable = true;
+    # Transient upstream lag, not a real mismatch: nixos-unstable moved to
+    # 27.05 at the 26.11 branch-off (this flake's nixpkgs reports
+    # system.nixos.release = 27.05, home-manager 27.05), while stylix's
+    # master still declares release = "26.11" in stylix/release.nix.
+    # Stylix bumps that value a few days after each NixOS release (bumps:
+    # 25.11 on 2025-05-20, 26.11 on 2026-06-02), and the value is readOnly,
+    # so there is no way to align it locally except by pinning this whole
+    # system to 26.11. Both checks compare that number only.
+    # Re-enable (delete these two lines) once stylix/release.nix says 27.05
+    # on github:danth/stylix — the Home Manager half copies this option
+    # through stylix.homeManagerIntegration, so one setting here covers both.
+    enableReleaseChecks = false;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
     targets = {
       gtk.enable = true;
@@ -86,6 +99,17 @@
       qt.enable = lib.mkForce false;
     };
   };
+
+  # Self-clearing reminder for the workaround above: fires on every evaluation
+  # once stylix's declared release finally matches this system's, i.e. the
+  # moment `stylix.enableReleaseChecks = false` can be deleted. Non-fatal.
+  warnings = lib.optional (config.stylix.release == config.system.nixos.release) ''
+    stylix now declares release "${config.stylix.release}", matching NixOS.
+    The release-check workaround is obsolete: remove
+    `stylix.enableReleaseChecks = false;` (and its comment) from
+    hosts/common/default.nix, confirm the build prints no Stylix warnings,
+    then drop the matching note from AGENTS.md.
+  '';
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;

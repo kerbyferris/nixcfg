@@ -152,6 +152,24 @@ lightweight work through the free local/tunneled models.
 2. `sudo nixos-rebuild switch --flake .#nixos --impure`
 3. Fix any errors before making further changes
 
+### Temporary workarounds — check these whenever you rebuild
+
+Each entry is a deliberately disabled check or suppressed warning that must be
+removed once upstream catches up. The Nix code carries the same note next to
+the setting.
+
+- **`stylix.enableReleaseChecks = false`** (`hosts/common/default.nix`, added
+  2026-12-01). `nixos-unstable` reports `system.nixos.release = 27.05` (and
+  home-manager 27.05) while stylix's `stylix/release.nix` still declares
+  `release = "26.11"`; the option is `readOnly`, so it cannot be aligned
+  locally without pinning the system to 26.11. Stylix bumps that value only
+  after each NixOS release (25.11 on 2025-05-20, 26.11 on 2026-06-02).
+  - **Check now**: `curl -s https://raw.githubusercontent.com/danth/stylix/master/stylix/release.nix | grep default`
+  - **Or just rebuild**: the block now defines `config.warnings` so evaluation
+    itself prints "stylix now declares release …, matching NixOS" the moment
+    the values agree. If that line appears, delete the option + its comment,
+    rebuild, and remove this bullet.
+
 ## Homelab Infrastructure Context
 
 This NixOS machine is part of a broader homelab. Key nodes (all on the same LAN `192.168.1.0/23`):
